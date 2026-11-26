@@ -452,7 +452,7 @@ CUSTOM_CSS = """
         background: rgba(30, 41, 59, 0.65);
     }
 
-    /* Chat Bubbles & Chat Input */
+    /* Chat Bubbles & Transparent Floating Chat Input Section */
     div[data-testid="stChatMessage"] {
         background: rgba(15, 23, 42, 0.78);
         border: 1px solid rgba(148, 163, 184, 0.14);
@@ -461,11 +461,28 @@ CUSTOM_CSS = """
         margin-bottom: 12px;
         backdrop-filter: blur(8px);
     }
+    div[data-testid="stBottom"],
+    div[data-testid="stBottom"] > div,
+    div[data-testid="stBottomBlockContainer"],
+    div[data-testid="stChatInput"] {
+        background: transparent !important;
+        background-color: transparent !important;
+        border-top: none !important;
+        box-shadow: none !important;
+    }
     div[data-testid="stChatInput"] > div {
         border-radius: 14px !important;
-        border: 1px solid rgba(99, 102, 241, 0.35) !important;
-        background: rgba(15, 23, 42, 0.92) !important;
-        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.5);
+        border: 1px solid rgba(99, 102, 241, 0.42) !important;
+        background: rgba(15, 23, 42, 0.28) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 8px 26px rgba(2, 6, 23, 0.35);
+    }
+    div[data-testid="stChatInput"] textarea,
+    div[data-testid="stChatInput"] div[data-baseweb="textarea"],
+    div[data-testid="stChatInput"] div[data-baseweb="base-input"] {
+        background: transparent !important;
+        background-color: transparent !important;
     }
 
     /* Student Profile Hero Card & Skill Pills */
